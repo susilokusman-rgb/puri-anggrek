@@ -223,6 +223,7 @@ window.submitComplaint=async()=>{
   appMessage("Pengaduan berhasil dikirim.");
 };
 
+
 async function loadComplaints(){
   const {data,error}=await supabase
     .from("complaints")
@@ -246,9 +247,35 @@ async function loadComplaints(){
       </div>
       <div class="small">${esc(c.details||"")}</div>
       <span class="status">${esc(c.status||"Baru")}</span>
+      ${staff()?`
+        <div class="field">
+          <label>Ubah status pengaduan</label>
+          <select onchange="updateComplaintStatus('${c.id}',this.value)">
+            <option value="baru" ${c.status==="baru"?"selected":""}>Baru</option>
+            <option value="diproses" ${c.status==="diproses"?"selected":""}>Diproses</option>
+            <option value="selesai" ${c.status==="selesai"?"selected":""}>Selesai</option>
+          </select>
+        </div>
+      `:""}
     </div>
   `).join("")||"Belum ada pengaduan.";
 }
+
+window.updateComplaintStatus=async(id,status)=>{
+  const {error}=await supabase
+    .from("complaints")
+    .update({status})
+    .eq("id",id);
+
+  if(error){
+    appMessage("Gagal mengubah status: "+error.message);
+    return;
+  }
+
+  await loadComplaints();
+  appMessage("Status pengaduan berhasil diperbarui.");
+};
+
 
 
 window.submitFeedback=async()=>{
