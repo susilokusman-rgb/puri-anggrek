@@ -2,150 +2,243 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123b35">
 <title>Sistem Informasi Perumahan Puri Anggrek</title>
 <style>
-:root{--green:#123b35;--green2:#1d5a4e;--mint:#e9f4ef;--gold:#d8b66a;--ink:#172522;--muted:#71807b;--line:#e4ebe7;--bg:#f5f8f6;--white:#fff;--red:#b94b45;--orange:#a66b19;--shadow:0 10px 30px rgba(17,55,47,.07)}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:72px;background:var(--green);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #09251f22}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.1px}.logo{width:40px;height:40px;border-radius:13px;background:var(--gold);display:grid;place-items:center;color:var(--green);font-weight:900;font-size:20px}.brand small{display:block;color:#c8d9d3;font-weight:450;font-size:11px;margin-top:2px}.top-actions{display:flex;align-items:center;gap:12px}.pill{border:1px solid #ffffff45;border-radius:99px;padding:7px 12px;color:#e7f0ec;font-size:12px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:650;background:var(--green);color:white}.btn:hover{filter:brightness(1.08)}.btn.gold{background:var(--gold);color:var(--green)}.btn.light{background:var(--mint);color:var(--green)}.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}.btn.danger{background:#fff0ef;color:var(--red)}.layout{max-width:1250px;margin:0 auto;padding:28px 24px 60px;display:grid;grid-template-columns:245px 1fr;gap:25px}.sidebar{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;height:max-content;position:sticky;top:92px}.side-label{font-size:10px;color:#93a19b;font-weight:800;letter-spacing:1.2px;margin:9px 10px 10px}.nav{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;padding:11px 12px;border-radius:10px;color:#56645e;text-align:left;margin:2px 0;font-weight:600;font-size:13px}.nav:hover,.nav.active{background:var(--mint);color:var(--green)}.nav .ico{width:19px;text-align:center;font-size:16px}.content{min-width:0}.welcome{background:linear-gradient(115deg,#123b35,#246456);color:white;border-radius:20px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}.welcome:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff20;border-radius:50%;right:10%;top:-145px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}.welcome h1{font-size:25px;margin:0 0 7px;letter-spacing:-.5px}.welcome p{margin:0;color:#d2e2dc;font-size:13px}.welcome .date{font-size:12px;color:#e2ece8;text-align:right;z-index:1}.section-head{display:flex;align-items:end;justify-content:space-between;margin:26px 0 14px;gap:12px}.section-head h2{margin:0;font-size:19px;letter-spacing:-.3px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat,.panel,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 3px 12px #183b3010}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:32px;height:32px;border-radius:10px;background:var(--mint);display:grid;place-items:center}.stat strong{display:block;font-size:26px;margin:12px 0 2px;letter-spacing:-1px}.stat small{font-size:11px;color:var(--muted)}.grid2{display:grid;grid-template-columns:1.25fr .85fr;gap:15px}.panel h3{font-size:14px;margin:0 0 14px}.list{display:grid;gap:0}.list-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf1ee}.list-item:last-child{border:0}.item-title{font-size:12px;font-weight:700}.item-sub{font-size:11px;color:var(--muted);margin-top:4px}.status{font-size:10px;font-weight:750;padding:6px 9px;border-radius:99px;white-space:nowrap;background:#fff4df;color:#9a681c}.status.done{background:#e7f5ed;color:#27724e}.status.new{background:#eaf1ff;color:#3e65a6}.status.progress{background:#fff4df;color:#9a681c}.notice{padding:12px;background:#f8faf8;border-radius:11px;margin:8px 0}.notice b{font-size:12px}.notice p{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.5}.page{display:none}.page.active{display:block}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:11px;font-weight:700;color:#52615b}.field input,.field select,.field textarea{width:100%;border:1px solid #dce6e0;border-radius:10px;padding:11px 12px;background:white;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#57917d;box-shadow:0 0 0 3px #57917d1a}.field textarea{min-height:105px;resize:vertical}.muted{color:var(--muted);font-size:12px;line-height:1.6}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{border-collapse:collapse;width:100%;min-width:620px;background:white}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #edf1ee;font-size:11px}th{background:#f7faf8;color:#64736c;font-size:10px;text-transform:uppercase;letter-spacing:.6px}td{color:#34433d}tr:last-child td{border:0}.actions{display:flex;gap:6px;flex-wrap:wrap}.tiny{padding:6px 9px;font-size:10px;border-radius:8px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;flex-wrap:wrap}.toolbar input{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12px;min-width:210px}.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature-card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px}.feature-card .big{font-size:22px}.feature-card h3{font-size:13px;margin:10px 0 5px}.feature-card p{font-size:11px;color:var(--muted);line-height:1.55;margin:0}.login-screen{min-height:calc(100vh - 72px);display:grid;place-items:center;padding:25px}.login-box{max-width:430px;width:100%;background:white;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}.login-box h1{font-size:22px;margin:0 0 7px}.login-box>p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 20px}.login-mark{width:52px;height:52px;border-radius:16px;background:var(--mint);display:grid;place-items:center;font-size:25px;margin-bottom:18px}.demo-note{background:#fff8e8;color:#86601f;border-radius:10px;padding:11px;font-size:11px;line-height:1.55;margin-top:14px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#173f36;color:white;padding:12px 18px;border-radius:11px;font-size:12px;box-shadow:var(--shadow);z-index:20;display:none}.footer{text-align:center;color:#93a09a;font-size:10px;padding:22px}.empty{text-align:center;padding:28px;color:var(--muted);font-size:12px}.hide{display:none!important}
-@media(max-width:900px){.layout{grid-template-columns:1fr;padding:18px 14px 45px}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.side-label{display:none}.nav{white-space:nowrap;width:auto;padding:10px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.cards3{grid-template-columns:1fr 1fr}.topbar{padding:0 15px}.brand{font-size:13px}.pill{display:none}}
-@media(max-width:540px){.welcome{padding:21px;align-items:flex-start}.welcome h1{font-size:20px}.welcome .date{display:none}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.cards3,.form-grid{grid-template-columns:1fr}.section-head{align-items:start}.layout{gap:12px}.brand small{font-size:9px}.top-actions .btn{padding:8px 10px;font-size:11px}}
-@media print{.topbar,.sidebar,.btn,.toolbar,.footer{display:none!important}.layout{display:block;padding:0}.page{display:none!important}.page.active{display:block!important}.panel,.stat{box-shadow:none}}
+:root{--g:#123b35;--g2:#1d5a4e;--mint:#e9f4ef;--gold:#d8b66a;--ink:#172522;--muted:#71807b;--line:#e4ebe7;--bg:#f5f8f6;--red:#b94b45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:var(--g);color:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:750}.brand small{display:block;color:#c8d9d3;font-size:11px;font-weight:400}.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--g);color:white;font-weight:650}.btn.gold{background:var(--gold);color:var(--g)}.btn.light{background:var(--mint);color:var(--g)}.btn.red{background:#fff0ef;color:var(--red)}.wrap{max-width:1100px;margin:24px auto;padding:0 15px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:15px}.login{max-width:430px;margin:8vh auto}.login h1{margin:0 0 6px;font-size:23px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white}.field textarea{min-height:90px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.tab{border:1px solid var(--line);background:white;color:var(--g);padding:9px 12px;border-radius:9px}.tab.active{background:var(--mint);border-color:#b8d5c8}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 12px}.notice{border-top:1px solid var(--line);padding:12px 0}.notice:first-child{border-top:0}.status{font-size:11px;padding:5px 9px;border-radius:20px;background:#fff4df;color:#8b621d}.status.approved{background:#e7f5ed;color:#27724e}.status.rejected{background:#fff0ef;color:#a33d38}.msg{padding:11px;border-radius:9px;background:#fff8e8;color:#805d1d;font-size:12px;margin:12px 0}.good{background:#e7f5ed;color:#27724e}.error{background:#fff0ef;color:#a33d38}.item{padding:12px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.small{font-size:12px;color:var(--muted)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:12px}th{background:#f7faf8;color:#61716a}.foot{text-align:center;color:#93a09a;font-size:11px;padding:25px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.top{padding:13px 15px}.wrap{margin:15px auto}}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="topbar">
-  <div class="brand"><div class="logo">PA</div><div>Sistem Informasi Perumahan<small>PURI ANGGREK · PORTAL WARGA</small></div></div>
-  <div class="top-actions"><span class="pill" id="rolePill">Mode Demo</span><button class="btn gold" id="logoutBtn" onclick="logout()">Keluar</button></div>
+<header class="top">
+  <div class="brand">🏡 Sistem Informasi Perumahan<small>PURI ANGGREK · PORTAL WARGA</small></div>
+  <button id="logout" class="btn gold hidden" onclick="signOut()">Keluar</button>
 </header>
-<div id="loginScreen" class="login-screen">
-  <div class="login-box">
-    <div class="login-mark">🏡</div>
+
+<main class="wrap">
+  <section id="authPanel" class="panel login">
     <h1>Selamat Datang</h1>
-    <p>Portal layanan digital Perumahan Puri Anggrek. Silakan pilih jenis akses untuk mencoba prototipe website.</p>
-    <div class="field"><label>Masuk sebagai</label><select id="loginRole"><option value="warga">Warga</option><option value="admin">Admin Pengurus</option></select></div>
-    <div class="field"><label>Nama pengguna (contoh)</label><input id="loginName" value="Budi Santoso" placeholder="Masukkan nama"></div>
-    <button class="btn" style="width:100%" onclick="login()">Masuk ke Portal →</button>
-    <div class="demo-note"><b>Catatan prototipe:</b> login ini hanya simulasi untuk melihat alur dan tampilan. Belum menggunakan akun, kata sandi, atau server sungguhan.</div>
-  </div>
-</div>
-<div id="mainApp" class="layout hide">
-  <aside class="sidebar">
-    <div class="side-label">MENU UTAMA</div>
-    <button class="nav active" data-page="dashboard" onclick="go('dashboard')"><span class="ico">▦</span>Dashboard</button>
-    <button class="nav" data-page="aduan" onclick="go('aduan')"><span class="ico">📣</span>Pengaduan</button>
-    <button class="nav" data-page="warga" onclick="go('warga')"><span class="ico">👥</span>Data Kependudukan</button>
-    <button class="nav" data-page="saran" onclick="go('saran')"><span class="ico">💬</span>Masukan & Saran</button>
-    <button class="nav" data-page="pengumuman" onclick="go('pengumuman')"><span class="ico">📢</span>Pengumuman</button>
-    <button class="nav" data-page="iuran" onclick="go('iuran')"><span class="ico">🧾</span>Informasi Iuran</button>
-    <button class="nav admin-only" data-page="laporan" onclick="go('laporan')"><span class="ico">📊</span>Laporan</button>
-  </aside>
-  <main class="content">
-    <section id="page-dashboard" class="page active">
-      <div class="welcome"><div><h1 id="greeting">Halo, Warga Puri Anggrek 👋</h1><p>Ruang informasi, komunikasi, dan pelayanan warga dalam satu portal.</p></div><div class="date" id="today"></div></div>
-      <div class="section-head"><div><h2>Ringkasan Perumahan</h2><p>Informasi terkini Perumahan Puri Anggrek</p></div></div>
-      <div class="stats">
-        <div class="stat"><div class="stat-top">Total kepala keluarga <span class="stat-icon">🏠</span></div><strong id="statKK">128</strong><small>Data contoh perumahan</small></div>
-        <div class="stat"><div class="stat-top">Total warga <span class="stat-icon">👥</span></div><strong id="statWarga">426</strong><small>Data contoh perumahan</small></div>
-        <div class="stat"><div class="stat-top">Aduan masuk <span class="stat-icon">📣</span></div><strong id="statAduan">3</strong><small id="statAduanSub">Perlu ditindaklanjuti</small></div>
-        <div class="stat"><div class="stat-top">Aduan selesai <span class="stat-icon">✓</span></div><strong id="statSelesai">2</strong><small>Telah ditangani</small></div>
+    <p class="muted">Portal layanan digital Perumahan Puri Anggrek.</p>
+    <div class="tabs">
+      <button class="tab active" id="loginTab" onclick="showAuth('login')">Masuk</button>
+      <button class="tab" id="registerTab" onclick="showAuth('register')">Daftar warga</button>
+    </div>
+    <div id="loginForm">
+      <div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="email" placeholder="Email terdaftar"></div>
+      <div class="field"><label>Kata sandi</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Kata sandi"></div>
+      <button class="btn" style="width:100%" onclick="signIn()">Masuk ke Portal</button>
+    </div>
+    <div id="registerForm" class="hidden">
+      <div class="field"><label>Nama lengkap</label><input id="regName" placeholder="Nama lengkap"></div>
+      <div class="field"><label>Email</label><input id="regEmail" type="email" placeholder="Email aktif"></div>
+      <div class="field"><label>Kata sandi (minimal 6 karakter)</label><input id="regPassword" type="password" minlength="6" placeholder="Buat kata sandi"></div>
+      <div class="field"><label>Blok / nomor rumah (opsional)</label><input id="regHouse" placeholder="Contoh: A-12"></div>
+      <button class="btn" style="width:100%" onclick="signUp()">Daftar akun warga</button>
+      <p class="small">Akun warga baru menunggu persetujuan pengurus sebelum dapat menggunakan layanan.</p>
+    </div>
+    <div id="authMessage" class="msg hidden"></div>
+  </section>
+
+  <section id="pendingPanel" class="panel hidden">
+    <h2>Akun menunggu persetujuan</h2>
+    <p class="muted">Pendaftaran berhasil. Akun Anda belum disetujui pengurus. Silakan coba masuk kembali setelah mendapat konfirmasi.</p>
+    <button class="btn light" onclick="signOut()">Keluar</button>
+  </section>
+
+  <section id="appPanel" class="hidden">
+    <div class="panel row">
+      <div><h2 id="welcome">Portal Warga</h2><div class="small" id="roleLabel"></div></div>
+      <span class="status approved">Terhubung ke Supabase</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-page="home" onclick="openPage('home')">Ringkasan</button>
+      <button class="tab" data-page="complaints" onclick="openPage('complaints')">Pengaduan</button>
+      <button class="tab" data-page="announcements" onclick="openPage('announcements')">Pengumuman</button>
+      <button class="tab" data-page="feedback" onclick="openPage('feedback')">Masukan</button>
+      <button class="tab staff hidden" data-page="approvals" onclick="openPage('approvals')">Persetujuan warga</button>
+    </nav>
+
+    <section id="page-home" class="page">
+      <div class="grid">
+        <div class="panel"><h3>Selamat datang</h3><p class="muted">Gunakan portal ini untuk menyampaikan pengaduan dan membaca informasi resmi pengurus.</p></div>
+        <div class="panel"><h3>Status akun</h3><p class="muted" id="accountInfo">Akun aktif.</p></div>
       </div>
-      <div class="grid2">
-        <div><div class="section-head"><div><h2>Aktivitas Pengaduan</h2><p>Pantau perkembangan laporan warga</p></div><button class="btn light tiny" onclick="go('aduan')">Lihat semua</button></div><div class="panel"><div class="list" id="recentComplaints"></div></div></div>
-        <div><div class="section-head"><div><h2>Pengumuman Terbaru</h2><p>Informasi dari pengurus</p></div></div><div class="panel" id="recentNotices"></div></div>
+      <div class="panel"><h3>Pengumuman terbaru</h3><div id="homeNotices" class="muted">Memuat...</div></div>
+    </section>
+
+    <section id="page-complaints" class="page hidden">
+      <div class="panel">
+        <h2>Buat pengaduan</h2>
+        <div class="field"><label>Judul pengaduan</label><input id="cTitle" placeholder="Contoh: Lampu jalan mati"></div>
+        <div class="grid">
+          <div class="field"><label>Kategori</label><select id="cCategory"><option>Jalan dan drainase</option><option>Sampah dan kebersihan</option><option>Keamanan lingkungan</option><option>Lampu jalan</option><option>Fasilitas umum</option><option>Lainnya</option></select></div>
+          <div class="field"><label>Lokasi</label><input id="cLocation" placeholder="Blok / lokasi kejadian"></div>
+        </div>
+        <div class="field"><label>Detail pengaduan</label><textarea id="cDetail" placeholder="Jelaskan masalah yang terjadi"></textarea></div>
+        <button class="btn" onclick="submitComplaint()">Kirim pengaduan</button>
       </div>
-      <div class="section-head"><div><h2>Layanan Portal</h2><p>Akses layanan yang tersedia</p></div></div>
-      <div class="cards3">
-        <div class="feature-card"><div class="big">📣</div><h3>Sampaikan Pengaduan</h3><p>Laporkan kendala fasilitas, kebersihan, keamanan, dan lingkungan.</p></div>
-        <div class="feature-card"><div class="big">💬</div><h3>Masukan Warga</h3><p>Sampaikan ide dan saran untuk kemajuan lingkungan perumahan.</p></div>
-        <div class="feature-card"><div class="big">🧾</div><h3>Informasi Iuran</h3><p>Lihat informasi iuran dan catatan pembayaran warga.</p></div>
+      <div class="panel"><h3>Riwayat pengaduan</h3><div id="complaintList" class="muted">Memuat...</div></div>
+    </section>
+
+    <section id="page-announcements" class="page hidden">
+      <div class="panel staff hidden" id="noticeEditor">
+        <h3>Buat pengumuman</h3>
+        <div class="field"><label>Judul</label><input id="nTitle"></div>
+        <div class="field"><label>Isi pengumuman</label><textarea id="nBody"></textarea></div>
+        <button class="btn" onclick="publishNotice()">Terbitkan</button>
       </div>
+      <div class="panel"><h2>Pengumuman perumahan</h2><div id="noticeList" class="muted">Memuat...</div></div>
     </section>
 
-    <section id="page-aduan" class="page">
-      <div class="section-head"><div><h2>Pengaduan Warga</h2><p>Sampaikan keluhan agar dapat ditindaklanjuti pengurus.</p></div><button class="btn" onclick="toggleForm('complaintForm')">＋ Buat Aduan</button></div>
-      <div class="panel hide" id="complaintForm"><h3>Formulir Pengaduan</h3><div class="form-grid"><div class="field"><label>Nama pelapor</label><input id="cName" placeholder="Nama warga"></div><div class="field"><label>Blok / Nomor rumah</label><input id="cHouse" placeholder="Contoh: A-12"></div><div class="field"><label>Kategori</label><select id="cCategory"><option>Jalan dan drainase</option><option>Sampah dan kebersihan</option><option>Keamanan lingkungan</option><option>Lampu jalan</option><option>Fasilitas umum</option><option>Ketertiban lingkungan</option><option>Lainnya</option></select></div><div class="field"><label>Lokasi kejadian</label><input id="cLocation" placeholder="Contoh: Jalan utama blok A"></div></div><div class="field"><label>Judul pengaduan</label><input id="cTitle" placeholder="Ringkasan keluhan"></div><div class="field"><label>Detail pengaduan</label><textarea id="cDetail" placeholder="Jelaskan masalah yang terjadi..."></textarea></div><div class="field"><label>Foto bukti (opsional, simulasi)</label><input type="file" id="cPhoto" accept="image/*"></div><button class="btn" onclick="submitComplaint()">Kirim Pengaduan</button> <button class="btn ghost" onclick="toggleForm('complaintForm')">Batal</button><p class="muted">Jangan unggah dokumen identitas atau informasi pribadi yang tidak diperlukan.</p></div>
-      <div class="panel"><div class="toolbar"><b style="font-size:13px">Daftar Pengaduan</b><input id="complaintSearch" oninput="renderComplaints()" placeholder="Cari aduan..."></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Pelapor</th><th>Pengaduan</th><th>Lokasi</th><th>Status</th><th class="admin-only">Aksi</th></tr></thead><tbody id="complaintRows"></tbody></table></div></div>
-    </section>
-
-    <section id="page-warga" class="page">
-      <div class="section-head"><div><h2>Data Kependudukan</h2><p>Direktori keluarga dan warga Perumahan Puri Anggrek.</p></div><button class="btn admin-only" onclick="toggleForm('residentForm')">＋ Tambah Data</button></div>
-      <div class="panel hide admin-only" id="residentForm"><h3>Tambah Data Kepala Keluarga</h3><div class="form-grid"><div class="field"><label>Nama kepala keluarga</label><input id="rName" placeholder="Nama lengkap"></div><div class="field"><label>Blok / Nomor rumah</label><input id="rHouse" placeholder="Contoh: B-08"></div><div class="field"><label>Jumlah anggota keluarga</label><input id="rCount" type="number" min="1" value="3"></div><div class="field"><label>Status hunian</label><select id="rStatus"><option>Tetap</option><option>Kontrak</option><option>Kos</option></select></div></div><button class="btn" onclick="addResident()">Simpan Data</button> <button class="btn ghost" onclick="toggleForm('residentForm')">Batal</button></div>
-      <div class="panel"><div class="toolbar"><b style="font-size:13px">Direktori Warga</b><input id="residentSearch" oninput="renderResidents()" placeholder="Cari nama / blok..."></div><div class="demo-note" style="margin:0 0 13px">Data yang tampil adalah data dummy. NIK dan nomor KK tidak ditampilkan pada prototipe demi privasi.</div><div class="table-wrap"><table><thead><tr><th>Nama kepala keluarga</th><th>Blok / Rumah</th><th>Anggota</th><th>Status hunian</th></tr></thead><tbody id="residentRows"></tbody></table></div></div>
-    </section>
-
-    <section id="page-saran" class="page">
-      <div class="section-head"><div><h2>Masukan & Saran</h2><p>Ruang aspirasi untuk lingkungan yang lebih baik.</p></div></div>
-      <div class="grid2"><div class="panel"><h3>Kirim Masukan</h3><div class="field"><label>Nama (boleh dikosongkan)</label><input id="fName" placeholder="Nama atau anonim"></div><div class="field"><label>Topik</label><select id="fTopic"><option>Keamanan</option><option>Kebersihan</option><option>Fasilitas umum</option><option>Kegiatan warga</option><option>Pelayanan pengurus</option><option>Lainnya</option></select></div><div class="field"><label>Isi masukan / saran</label><textarea id="fDetail" placeholder="Tuliskan masukan Anda..."></textarea></div><button class="btn" onclick="submitFeedback()">Kirim Masukan</button></div><div class="panel"><h3>Masukan Warga</h3><div id="feedbackList" class="list"></div></div></div>
-    </section>
-
-    <section id="page-pengumuman" class="page">
-      <div class="section-head"><div><h2>Pengumuman Perumahan</h2><p>Informasi resmi dari pengurus Puri Anggrek.</p></div><button class="btn admin-only" onclick="toggleForm('noticeForm')">＋ Buat Pengumuman</button></div>
-      <div class="panel hide admin-only" id="noticeForm"><h3>Pengumuman Baru</h3><div class="field"><label>Judul</label><input id="nTitle" placeholder="Judul pengumuman"></div><div class="field"><label>Isi pengumuman</label><textarea id="nBody" placeholder="Tulis informasi untuk warga..."></textarea></div><button class="btn" onclick="addNotice()">Terbitkan</button> <button class="btn ghost" onclick="toggleForm('noticeForm')">Batal</button></div>
-      <div id="noticeList" class="cards3"></div>
-    </section>
-
-    <section id="page-iuran" class="page">
-      <div class="section-head"><div><h2>Informasi Iuran Warga</h2><p>Transparansi informasi iuran lingkungan.</p></div><button class="btn admin-only" onclick="toggleForm('duesForm')">＋ Tambah Catatan</button></div>
-      <div class="stats" style="margin-bottom:15px"><div class="stat"><div class="stat-top">Iuran bulanan</div><strong style="font-size:21px">Rp50.000</strong><small>Contoh nominal, dapat diubah</small></div><div class="stat"><div class="stat-top">Periode</div><strong style="font-size:21px" id="duesPeriod">Des 2026</strong><small>Periode contoh</small></div></div>
-      <div class="panel hide admin-only" id="duesForm"><h3>Tambah Catatan Iuran</h3><div class="form-grid"><div class="field"><label>Nama warga</label><input id="dName" placeholder="Nama kepala keluarga"></div><div class="field"><label>Blok / Rumah</label><input id="dHouse" placeholder="Contoh: A-12"></div><div class="field"><label>Nominal (Rp)</label><input id="dAmount" type="number" value="50000"></div><div class="field"><label>Status</label><select id="dStatus"><option>Lunas</option><option>Belum lunas</option></select></div></div><button class="btn" onclick="addDues()">Simpan Catatan</button> <button class="btn ghost" onclick="toggleForm('duesForm')">Batal</button></div>
-      <div class="panel"><div class="toolbar"><b style="font-size:13px">Catatan Iuran (data contoh)</b><input id="duesSearch" oninput="renderDues()" placeholder="Cari nama / blok..."></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Blok / Rumah</th><th>Nominal</th><th>Status</th></tr></thead><tbody id="duesRows"></tbody></table></div></div>
-    </section>
-
-    <section id="page-laporan" class="page">
-      <div class="section-head"><div><h2>Laporan & Rekapitulasi</h2><p>Unduh data contoh untuk pengolahan lebih lanjut.</p></div></div>
-      <div class="cards3">
-        <div class="feature-card"><div class="big">📣</div><h3>Laporan Pengaduan</h3><p>Rekap seluruh aduan warga dan status penanganannya.</p><button class="btn light tiny" style="margin-top:13px" onclick="exportCSV('complaints')">Unduh Excel/CSV</button></div>
-        <div class="feature-card"><div class="big">👥</div><h3>Data Kependudukan</h3><p>Daftar kepala keluarga dan jumlah anggota keluarga.</p><button class="btn light tiny" style="margin-top:13px" onclick="exportCSV('residents')">Unduh Excel/CSV</button></div>
-        <div class="feature-card"><div class="big">🧾</div><h3>Laporan Iuran</h3><p>Rekap informasi catatan pembayaran iuran warga.</p><button class="btn light tiny" style="margin-top:13px" onclick="exportCSV('dues')">Unduh Excel/CSV</button></div>
+    <section id="page-feedback" class="page hidden">
+      <div class="panel">
+        <h2>Kirim masukan & saran</h2>
+        <div class="field"><label>Topik</label><select id="fTopic"><option>Keamanan</option><option>Kebersihan</option><option>Fasilitas umum</option><option>Kegiatan warga</option><option>Pelayanan pengurus</option><option>Lainnya</option></select></div>
+        <div class="field"><label>Isi masukan</label><textarea id="fDetail" placeholder="Tuliskan masukan Anda"></textarea></div>
+        <button class="btn" onclick="submitFeedback()">Kirim masukan</button>
       </div>
-      <div class="panel" style="margin-top:15px"><h3>Cetak Ringkasan</h3><p class="muted">Gunakan fitur cetak browser dan pilih “Save as PDF” untuk menyimpan tampilan ringkasan sebagai PDF.</p><button class="btn" onclick="window.print()">Cetak / Simpan PDF</button></div>
+      <div class="panel staff hidden" id="feedbackAdmin"><h3>Masukan warga (khusus pengurus)</h3><div id="feedbackList" class="muted">Memuat...</div></div>
     </section>
-    <div class="footer">© 2026 Sistem Informasi Perumahan Puri Anggrek · Prototipe awal</div>
-  </main>
-</div>
-<div class="toast" id="toast"></div>
-</div>
-<script>
-const seed={
- complaints:[
- {date:"15 Des 2026",name:"Andi Pratama",title:"Lampu jalan mati",category:"Lampu jalan",location:"Jalan Blok A",status:"Diproses",house:"A-03"},
- {date:"14 Des 2026",name:"Siti Aminah",title:"Sampah belum diangkut",category:"Kebersihan",location:"Blok C",status:"Baru",house:"C-11"},
- {date:"12 Des 2026",name:"Rudi Hartono",title:"Saluran air tersumbat",category:"Jalan dan drainase",location:"Blok B",status:"Selesai",house:"B-05"}
- ],
- residents:[
- {name:"Budi Santoso",house:"A-01",count:4,status:"Tetap"},{name:"Andi Pratama",house:"A-03",count:3,status:"Tetap"},{name:"Siti Aminah",house:"C-11",count:5,status:"Tetap"},{name:"Rudi Hartono",house:"B-05",count:3,status:"Kontrak"},{name:"Dewi Lestari",house:"B-08",count:2,status:"Tetap"}
- ],
- feedback:[{name:"Warga Blok A",topic:"Kebersihan",detail:"Mohon ditambah tempat sampah di area taman.",date:"14 Des 2026"},{name:"Anonim",topic:"Keamanan",detail:"Usulan penambahan lampu di area gerbang belakang.",date:"13 Des 2026"}],
- notices:[{title:"Kerja Bakti Lingkungan",body:"Seluruh warga diundang mengikuti kerja bakti pada hari Minggu pukul 07.00 WIB. Berkumpul di taman utama.",date:"15 Des 2026"},{title:"Pemeliharaan Saluran Air",body:"Pengurus akan melakukan pengecekan saluran air di beberapa blok. Mohon warga menjaga kebersihan selokan.",date:"12 Des 2026"}],
- dues:[{name:"Budi Santoso",house:"A-01",amount:50000,status:"Lunas"},{name:"Andi Pratama",house:"A-03",amount:50000,status:"Lunas"},{name:"Siti Aminah",house:"C-11",amount:50000,status:"Belum lunas"},{name:"Rudi Hartono",house:"B-05",amount:50000,status:"Lunas"}]
+
+    <section id="page-approvals" class="page hidden">
+      <div class="panel"><h2>Persetujuan akun warga</h2><p class="muted">Setujui atau tolak akun yang baru mendaftar.</p><div id="approvalList" class="muted">Memuat...</div></div>
+    </section>
+  </section>
+</main>
+<div class="foot">Sistem Informasi Perumahan Puri Anggrek</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+/*
+  PENTING:
+  Ganti dua nilai di bawah dengan Project URL dan Publishable key milik proyek Supabase Anda.
+  Gunakan Publishable/anon key saja. Jangan pernah masukkan service_role key atau password database.
+*/
+const SUPABASE_URL = "https://kagesjirvvbpxgaaekcs.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_R1p-THlMC5WWnq9E-ZnmqQ_qVy3IauB";
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let currentUser = null;
+let currentProfile = null;
+const $ = id => document.getElementById(id);
+const staff = () => currentProfile && ["admin","operator"].includes(currentProfile.role);
+function message(text, kind=""){const el=$("authMessage");el.textContent=text;el.className="msg "+kind;el.classList.remove("hidden");}
+function appMessage(text){alert(text);}
+window.showAuth = mode => {
+  $("loginForm").classList.toggle("hidden",mode!=="login");
+  $("registerForm").classList.toggle("hidden",mode!=="register");
+  $("loginTab").classList.toggle("active",mode==="login");
+  $("registerTab").classList.toggle("active",mode==="register");
+  $("authMessage").classList.add("hidden");
 };
-let data=JSON.parse(localStorage.getItem("puriAnggrekDemo")||"null")||seed;
-let role="warga", userName="Warga";
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("puriAnggrekDemo",JSON.stringify(data));refresh()}
-function toast(msg){let t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2500)}
-function login(){role=$("loginRole").value;userName=$("loginName").value.trim()||"Warga";$("loginScreen").classList.add("hide");$("mainApp").classList.remove("hide");$("rolePill").textContent=role==="admin"?"Admin Pengurus":"Akses Warga";$("greeting").textContent="Halo, "+userName+" 👋";document.querySelectorAll(".admin-only").forEach(e=>e.classList.toggle("hide",role!=="admin"));$("logoutBtn").classList.remove("hide");go("dashboard");refresh()}
-function logout(){$("mainApp").classList.add("hide");$("loginScreen").classList.remove("hide")}
-function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+page).classList.add("active");document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));}
-function toggleForm(id){$(id).classList.toggle("hide")}
-function statusClass(s){return s==="Selesai"||s==="Lunas"?"done":s==="Baru"?"new":"progress"}
-function refresh(){renderComplaints();renderResidents();renderFeedback();renderNotices();renderDues();$("statAduan").textContent=data.complaints.filter(x=>x.status!=="Selesai").length;$("statSelesai").textContent=data.complaints.filter(x=>x.status==="Selesai").length;$("recentComplaints").innerHTML=data.complaints.slice(0,4).map(c=>`<div class="list-item"><div><div class="item-title">${esc(c.title)}</div><div class="item-sub">${esc(c.name)} · ${esc(c.date)}</div></div><span class="status ${statusClass(c.status)}">${esc(c.status)}</span></div>`).join("")||'<div class="empty">Belum ada pengaduan.</div>';$("recentNotices").innerHTML=data.notices.slice(0,3).map(n=>`<div class="notice"><b>${esc(n.title)}</b><p>${esc(n.body)}</p></div>`).join("")||'<div class="empty">Belum ada pengumuman.</div>'}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderComplaints(){let q=($("complaintSearch")?.value||"").toLowerCase();$("complaintRows").innerHTML=data.complaints.filter(c=>(c.title+c.name+c.location).toLowerCase().includes(q)).map((c,i)=>`<tr><td>${esc(c.date)}</td><td>${esc(c.name)}</td><td><b>${esc(c.title)}</b><br><span class="muted">${esc(c.category)}</span></td><td>${esc(c.location)} (${esc(c.house)})</td><td><span class="status ${statusClass(c.status)}">${esc(c.status)}</span></td><td class="${role==="admin"?"":"hide"}"><select class="tiny" onchange="setComplaintStatus(${i},this.value)"><option ${c.status==="Baru"?"selected":""}>Baru</option><option ${c.status==="Diproses"?"selected":""}>Diproses</option><option ${c.status==="Selesai"?"selected":""}>Selesai</option></select></td></tr>`).join("")||'<tr><td colspan="6" class="empty">Belum ada data.</td></tr>'}
-function submitComplaint(){let c={date:new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}),name:$("cName").value.trim()||userName,house:$("cHouse").value.trim()||"-",category:$("cCategory").value,location:$("cLocation").value.trim()||"-",title:$("cTitle").value.trim(),detail:$("cDetail").value.trim(),status:"Baru"};if(!c.title||!c.detail){toast("Lengkapi judul dan detail pengaduan.");return}data.complaints.unshift(c);save();$("complaintForm").classList.add("hide");["cTitle","cDetail","cLocation","cHouse"].forEach(x=>$(x).value="");toast("Pengaduan berhasil dicatat pada prototipe.")}
-function setComplaintStatus(i,s){data.complaints[i].status=s;save();toast("Status pengaduan diperbarui.")}
-function renderResidents(){let q=($("residentSearch")?.value||"").toLowerCase();$("residentRows").innerHTML=data.residents.filter(r=>(r.name+r.house).toLowerCase().includes(q)).map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.house)}</td><td>${esc(r.count)} orang</td><td>${esc(r.status)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">Belum ada data.</td></tr>'}
-function addResident(){let r={name:$("rName").value.trim(),house:$("rHouse").value.trim(),count:Number($("rCount").value)||1,status:$("rStatus").value};if(!r.name||!r.house){toast("Nama dan blok rumah wajib diisi.");return}data.residents.push(r);save();$("residentForm").classList.add("hide");$("rName").value=$("rHouse").value="";toast("Data contoh berhasil ditambahkan.")}
-function submitFeedback(){let f={name:$("fName").value.trim()||"Anonim",topic:$("fTopic").value,detail:$("fDetail").value.trim(),date:new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"})};if(!f.detail){toast("Tuliskan isi masukan terlebih dahulu.");return}data.feedback.unshift(f);save();$("fDetail").value="";toast("Masukan berhasil dicatat pada prototipe.")}
-function renderFeedback(){$("feedbackList").innerHTML=data.feedback.map(f=>`<div class="list-item"><div><div class="item-title">${esc(f.topic)} · ${esc(f.name)}</div><div class="item-sub">${esc(f.detail)}</div><div class="item-sub">${esc(f.date)}</div></div></div>`).join("")||'<div class="empty">Belum ada masukan.</div>'}
-function renderNotices(){$("noticeList").innerHTML=data.notices.map(n=>`<div class="feature-card"><div class="big">📢</div><div class="item-sub">${esc(n.date)}</div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></div>`).join("")||'<div class="empty">Belum ada pengumuman.</div>'}
-function addNotice(){let n={title:$("nTitle").value.trim(),body:$("nBody").value.trim(),date:new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"})};if(!n.title||!n.body){toast("Judul dan isi pengumuman wajib diisi.");return}data.notices.unshift(n);save();$("noticeForm").classList.add("hide");$("nTitle").value=$("nBody").value="";toast("Pengumuman diterbitkan pada prototipe.")}
-function renderDues(){let q=($("duesSearch")?.value||"").toLowerCase();$("duesRows").innerHTML=data.dues.filter(d=>(d.name+d.house).toLowerCase().includes(q)).map(d=>`<tr><td>${esc(d.name)}</td><td>${esc(d.house)}</td><td>Rp${Number(d.amount).toLocaleString("id-ID")}</td><td><span class="status ${statusClass(d.status)}">${esc(d.status)}</span></td></tr>`).join("")||'<tr><td colspan="4" class="empty">Belum ada data.</td></tr>'}
-function addDues(){let d={name:$("dName").value.trim(),house:$("dHouse").value.trim(),amount:Number($("dAmount").value)||0,status:$("dStatus").value};if(!d.name||!d.house){toast("Nama dan blok rumah wajib diisi.");return}data.dues.push(d);save();$("duesForm").classList.add("hide");$("dName").value=$("dHouse").value="";toast("Catatan iuran ditambahkan.")}
-function exportCSV(type){let rows,filename;if(type==="complaints"){rows=[["Tanggal","Pelapor","Rumah","Kategori","Judul","Lokasi","Status"],...data.complaints.map(c=>[c.date,c.name,c.house,c.category,c.title,c.location,c.status])];filename="laporan-pengaduan.csv"}else if(type==="residents"){rows=[["Nama Kepala Keluarga","Rumah","Jumlah Anggota","Status Hunian"],...data.residents.map(r=>[r.name,r.house,r.count,r.status])];filename="data-kependudukan.csv"}else{rows=[["Nama","Rumah","Nominal","Status"],...data.dues.map(d=>[d.name,d.house,d.amount,d.status])];filename="laporan-iuran.csv"}let csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));a.download=filename;a.click();URL.revokeObjectURL(a.href);toast("File CSV berhasil disiapkan.")}
-$("today").textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+window.signIn = async () => {
+  const email=$("loginEmail").value.trim(), password=$("loginPassword").value;
+  if(!email||!password)return message("Masukkan email dan kata sandi.");
+  const {error}=await supabase.auth.signInWithPassword({email,password});
+  if(error)return message(error.message,"error");
+  await routeUser();
+};
+window.signUp = async () => {
+  const full_name=$("regName").value.trim(), email=$("regEmail").value.trim(), password=$("regPassword").value, house_code=$("regHouse").value.trim();
+  if(!full_name||!email||password.length<6)return message("Lengkapi nama, email, dan kata sandi minimal 6 karakter.");
+  const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name,house_code}}});
+  if(error)return message(error.message,"error");
+  if(data.session){await routeUser();}
+  else message("Pendaftaran berhasil. Periksa email untuk konfirmasi, lalu tunggu persetujuan pengurus.","good");
+};
+window.signOut = async () => {await supabase.auth.signOut();currentUser=null;currentProfile=null;showLoggedOut();};
+function showLoggedOut(){
+  $("authPanel").classList.remove("hidden");$("pendingPanel").classList.add("hidden");$("appPanel").classList.add("hidden");$("logout").classList.add("hidden");
+}
+async function routeUser(){
+  const {data:{user}}=await supabase.auth.getUser();
+  if(!user){showLoggedOut();return;}
+  currentUser=user;
+  const {data:profile,error}=await supabase.from("profiles").select("id,full_name,role,house_code,approval_status").eq("id",user.id).maybeSingle();
+  if(error){message("Tidak dapat membaca profil: "+error.message,"error");return;}
+  currentProfile=profile;
+  $("authPanel").classList.add("hidden");$("logout").classList.remove("hidden");
+  if(!profile||profile.approval_status!=="approved"){
+    $("pendingPanel").classList.remove("hidden");$("appPanel").classList.add("hidden");return;
+  }
+  $("pendingPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");
+  $("welcome").textContent="Halo, "+(profile.full_name||"Warga Puri Anggrek");
+  $("roleLabel").textContent="Peran: "+profile.role;
+  $("accountInfo").textContent="Status akun: disetujui. Blok/rumah: "+(profile.house_code||"Belum diisi");
+  document.querySelectorAll(".staff").forEach(el=>el.classList.toggle("hidden",!staff()));
+  if(staff())$("noticeEditor").classList.remove("hidden");
+  await Promise.all([loadAnnouncements(),loadComplaints()]);
+}
+window.openPage = async page => {
+  document.querySelectorAll(".page").forEach(el=>el.classList.add("hidden"));
+  $("page-"+page).classList.remove("hidden");
+  document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+  if(page==="announcements")await loadAnnouncements();
+  if(page==="complaints")await loadComplaints();
+  if(page==="feedback"&&staff())await loadFeedback();
+  if(page==="approvals"&&staff())await loadApprovals();
+};
+async function loadAnnouncements(){
+  const {data,error}=await supabase.from("announcements").select("id,title,body,published_at,created_at").eq("is_published",true).order("published_at",{ascending:false}).limit(20);
+  if(error){$("noticeList").textContent="Gagal memuat pengumuman: "+error.message;$("homeNotices").textContent=$("noticeList").textContent;return;}
+  const html=(data||[]).map(n=>`<div class="notice"><b>${esc(n.title)}</b><p class="small">${esc(n.body||"")}</p><div class="small">${dateText(n.published_at||n.created_at)}</div></div>`).join("")||"Belum ada pengumuman.";
+  $("noticeList").innerHTML=html;$("homeNotices").innerHTML=html;
+}
+window.publishNotice=async()=>{
+  const title=$("nTitle").value.trim(),body=$("nBody").value.trim();
+  if(!title||!body)return appMessage("Judul dan isi wajib diisi.");
+  const {error}=await supabase.from("announcements").insert({title,body,is_published:true,published_at:new Date().toISOString(),created_by:currentUser.id});
+  if(error)return appMessage("Gagal menerbitkan: "+error.message);
+  $("nTitle").value="";$("nBody").value="";await loadAnnouncements();appMessage("Pengumuman berhasil diterbitkan.");
+};
+window.submitComplaint=async()=>{
+  const title=$("cTitle").value.trim(),category=$("cCategory").value,location=$("cLocation").value.trim(),description=$("cDetail").value.trim();
+  if(!title||!description)return appMessage("Judul dan detail pengaduan wajib diisi.");
+  const {error}=await supabase.from("complaints").insert({user_id:currentUser.id,title,category,location,description});
+  if(error)return appMessage("Pengaduan gagal disimpan: "+error.message);
+  $("cTitle").value="";$("cLocation").value="";$("cDetail").value="";await loadComplaints();appMessage("Pengaduan berhasil dikirim.");
+};
+async function loadComplaints(){
+  const {data,error}=await supabase.from("complaints").select("*").order("created_at",{ascending:false}).limit(50);
+  if(error){$("complaintList").textContent="Gagal memuat pengaduan: "+error.message;return;}
+  $("complaintList").innerHTML=(data||[]).map(c=>`<div class="item"><b>${esc(c.title||"Pengaduan")}</b><div class="small">${esc(c.category||"")} · ${esc(c.location||"")} · ${dateText(c.created_at)}</div><div class="small">${esc(c.description||c.detail||"")}</div><span class="status">${esc(c.status||"Baru")}</span></div>`).join("")||"Belum ada pengaduan.";
+}
+window.submitFeedback=async()=>{
+  const topic=$("fTopic").value,detail=$("fDetail").value.trim();
+  if(!detail)return appMessage("Tuliskan isi masukan terlebih dahulu.");
+  const {error}=await supabase.from("feedback").insert({user_id:currentUser.id,topic,detail});
+  if(error)return appMessage("Masukan gagal dikirim: "+error.message);
+  $("fDetail").value="";appMessage("Masukan berhasil dikirim.");
+};
+async function loadFeedback(){
+  const {data,error}=await supabase.from("feedback").select("*").order("created_at",{ascending:false}).limit(50);
+  if(error){$("feedbackList").textContent="Gagal memuat masukan: "+error.message;return;}
+  $("feedbackList").innerHTML=(data||[]).map(f=>`<div class="item"><b>${esc(f.topic||"Masukan")}</b><div class="small">${esc(f.detail||f.message||"")}</div><div class="small">${dateText(f.created_at)}</div></div>`).join("")||"Belum ada masukan.";
+}
+async function loadApprovals(){
+  const {data,error}=await supabase.from("profiles").select("id,full_name,house_code,created_at").eq("approval_status","pending").order("created_at",{ascending:true});
+  if(error){$("approvalList").textContent="Gagal memuat daftar: "+error.message;return;}
+  $("approvalList").innerHTML=(data||[]).map(p=>`<div class="item row"><div><b>${esc(p.full_name||"Warga baru")}</b><div class="small">${esc(p.house_code||"Rumah belum diisi")} · ${dateText(p.created_at)}</div></div><div><button class="btn" onclick="approveUser('${p.id}','approved')">Setujui</button> <button class="btn red" onclick="approveUser('${p.id}','rejected')">Tolak</button></div></div>`).join("")||"Tidak ada akun yang menunggu persetujuan.";
+}
+window.approveUser=async(id,status)=>{
+  const {error}=await supabase.from("profiles").update({approval_status:status}).eq("id",id);
+  if(error)return appMessage("Perubahan gagal: "+error.message);
+  await loadApprovals();appMessage("Status akun diperbarui.");
+};
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function dateText(v){if(!v)return "";const d=new Date(v);return isNaN(d)?"":d.toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});}
+async function init(){
+  if(SUPABASE_URL==="MASUKKAN_PROJECT_URL"||SUPABASE_ANON_KEY==="MASUKKAN_PUBLISHABLE_KEY"){
+    message("Konfigurasi Supabase belum diisi. Masukkan Project URL dan Publishable key pada bagian konfigurasi di dalam file.","error");return;
+  }
+  const {data:{session}}=await supabase.auth.getSession();
+  if(session)await routeUser();
+  supabase.auth.onAuthStateChange((_event,session)=>{if(session)setTimeout(()=>routeUser(),0);else showLoggedOut();});
+}
+init();
 </script>
 </body>
 </html>
