@@ -194,13 +194,62 @@ window.publishNotice=async()=>{
   if(error)return appMessage("Gagal menerbitkan: "+error.message);
   $("nTitle").value="";$("nBody").value="";await loadAnnouncements();appMessage("Pengumuman berhasil diterbitkan.");
 };
+
 window.submitComplaint=async()=>{
-  const title=$("cTitle").value.trim(),category=$("cCategory").value,location=$("cLocation").value.trim(),description=$("cDetail").value.trim();
-  if(!title||!description)return appMessage("Judul dan detail pengaduan wajib diisi.");
-  const {error}=await supabase.from("complaints").insert({user_id:currentUser.id,title,category,location,description});
-  if(error)return appMessage("Pengaduan gagal disimpan: "+error.message);
-  $("cTitle").value="";$("cLocation").value="";$("cDetail").value="";await loadComplaints();appMessage("Pengaduan berhasil dikirim.");
+  const title=$("cTitle").value.trim();
+  const category=$("cCategory").value;
+  const locationText=$("cLocation").value.trim();
+  const details=$("cDetail").value.trim();
+
+  if(!title||!details)
+    return appMessage("Judul dan detail pengaduan wajib diisi.");
+
+  const {error}=await supabase.from("complaints").insert({
+    reporter_id:currentUser.id,
+    title,
+    category,
+    location_text:locationText||null,
+    details
+  });
+
+  if(error)
+    return appMessage("Pengaduan gagal disimpan: "+error.message);
+
+  $("cTitle").value="";
+  $("cLocation").value="";
+  $("cDetail").value="";
+
+  await loadComplaints();
+  appMessage("Pengaduan berhasil dikirim.");
 };
+
+async function loadComplaints(){
+  const {data,error}=await supabase
+    .from("complaints")
+    .select("*")
+    .order("created_at",{ascending:false})
+    .limit(50);
+
+  if(error){
+    $("complaintList").textContent=
+      "Gagal memuat pengaduan: "+error.message;
+    return;
+  }
+
+  $("complaintList").innerHTML=(data||[]).map(c=>`
+    <div class="item">
+      <b>${esc(c.title||"Pengaduan")}</b>
+      <div class="small">
+        ${esc(c.category||"")} ·
+        ${esc(c.location_text||"")} ·
+        ${dateText(c.created_at)}
+      </div>
+      <div class="small">${esc(c.details||"")}</div>
+      <span class="status">${esc(c.status||"Baru")}</span>
+    </div>
+  `).join("")||"Belum ada pengaduan.";
+}
+
 async function loadComplaints(){
   const {data,error}=await supabase.from("complaints").select("*").order("created_at",{ascending:false}).limit(50);
   if(error){$("complaintList").textContent="Gagal memuat pengaduan: "+error.message;return;}
