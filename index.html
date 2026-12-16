@@ -250,11 +250,7 @@ async function loadComplaints(){
   `).join("")||"Belum ada pengaduan.";
 }
 
-async function loadComplaints(){
-  const {data,error}=await supabase.from("complaints").select("*").order("created_at",{ascending:false}).limit(50);
-  if(error){$("complaintList").textContent="Gagal memuat pengaduan: "+error.message;return;}
-  $("complaintList").innerHTML=(data||[]).map(c=>`<div class="item"><b>${esc(c.title||"Pengaduan")}</b><div class="small">${esc(c.category||"")} · ${esc(c.location||"")} · ${dateText(c.created_at)}</div><div class="small">${esc(c.description||c.detail||"")}</div><span class="status">${esc(c.status||"Baru")}</span></div>`).join("")||"Belum ada pengaduan.";
-}
+
 window.submitFeedback=async()=>{
   const topic=$("fTopic").value,detail=$("fDetail").value.trim();
   if(!detail)return appMessage("Tuliskan isi masukan terlebih dahulu.");
