@@ -152,6 +152,27 @@ window.signUp = async () => {
   if(data.session){await routeUser();}
   else message("Pendaftaran berhasil. Periksa email untuk konfirmasi, lalu tunggu persetujuan pengurus.","good");
 };
+  window.forgotPassword = async () => {
+  const email = $("loginEmail").value.trim();
+
+  if (!email) {
+    return message("Masukkan email terdaftar terlebih dahulu.", "error");
+  }
+
+  const { data, error } = await supabase.functions.invoke(
+    "reset-password-warga",
+    { body: { email } }
+  );
+
+  if (error) {
+    return message("Gagal mengirim permintaan reset password. Coba lagi.", "error");
+  }
+
+  message(
+    data?.message || "Jika email terdaftar sebagai warga yang disetujui, instruksi reset password akan dikirim. Silakan periksa email.",
+    "good"
+  );
+};
 window.signOut = async () => {await supabase.auth.signOut();currentUser=null;currentProfile=null;showLoggedOut();};
 function showLoggedOut(){
   $("authPanel").classList.remove("hidden");$("pendingPanel").classList.add("hidden");$("appPanel").classList.add("hidden");$("logout").classList.add("hidden");
