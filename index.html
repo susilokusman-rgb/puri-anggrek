@@ -43,6 +43,24 @@
     </div>
     <div id="authMessage" class="msg hidden"></div>
   </section>
+    <section id="resetPasswordPanel" class="panel login hidden">
+    <h2>Buat Kata Sandi Baru</h2>
+    <p class="muted">Silakan masukkan kata sandi baru untuk akun warga Anda.</p>
+
+    <div class="field">
+      <label>Kata sandi baru</label>
+      <input id="newPassword" type="password" minlength="6" placeholder="Minimal 6 karakter">
+    </div>
+
+    <div class="field">
+      <label>Ulangi kata sandi baru</label>
+      <input id="confirmPassword" type="password" minlength="6" placeholder="Ulangi kata sandi">
+    </div>
+
+    <button class="btn" style="width:100%" onclick="saveNewPassword()">Simpan Kata Sandi Baru</button>
+
+    <div id="resetMessage" class="msg hidden"></div>
+    </section>
 
   <section id="pendingPanel" class="panel hidden">
     <h2>Akun menunggu persetujuan</h2>
@@ -326,13 +344,68 @@ window.approveUser=async(id,status)=>{
 };
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function dateText(v){if(!v)return "";const d=new Date(v);return isNaN(d)?"":d.toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});}
+  window.saveNewPassword = async () => {
+  const password = $("newPassword").value;
+  const confirmPassword = $("confirmPassword").value;
+  const msg = $("resetMessage");
+
+  if (password.length < 6) {
+    msg.textContent = "Kata sandi minimal 6 karakter.";
+    msg.classList.remove("hidden");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    msg.textContent = "Kata sandi tidak sama.";
+    msg.classList.remove("hidden");
+    return;
+  }
+
+  const { error } = await supabase.auth.updateUser({
+    password: password
+  });
+
+  if (error) {
+    msg.textContent = "Gagal menyimpan kata sandi: " + error.message;
+    msg.classList.remove("hidden");
+    return;
+  }
+
+  msg.textContent = "Kata sandi berhasil diperbarui. Silakan masuk kembali.";
+  msg.classList.remove("hidden");
+
+  await supabase.auth.signOut();
+  $("resetPasswordPanel").classList.add("hidden");
+  $("authPanel").classList.remove("hidden");
+};
 async function init(){
   if(SUPABASE_URL==="MASUKKAN_PROJECT_URL"||SUPABASE_ANON_KEY==="MASUKKAN_PUBLISHABLE_KEY"){
-    message("Konfigurasi Supabase belum diisi. Masukkan Project URL dan Publishable key pada bagian konfigurasi di dalam file.","error");return;
+    message("Konfigurasi Supabase belum diisi. Masukkan Project URL dan Publishable key pada bagian konfigurasi di dalam file.","error");
+    return;
   }
-  const {data:{session}}=await supabase.auth.getSession();
-  if(session)await routeUser();
-  supabase.auth.onAuthStateChange((_event,session)=>{if(session)setTimeout(()=>routeUser(),0);else showLoggedOut();});
+
+  let recoveryMode = false;
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    if(event === "PASSWORD_RECOVERY"){
+      recoveryMode = true;
+      $("authPanel").classList.add("hidden");
+      $("pendingPanel").classList.add("hidden");
+      $("appPanel").classList.add("hidden");
+      $("resetPasswordPanel").classList.remove("hidden");
+      $("logout").classList.add("hidden");
+    } else if(session && !recoveryMode){
+      setTimeout(() => routeUser(), 0);
+    } else if(!session && !recoveryMode){
+      showLoggedOut();
+    }
+  });
+
+  const {data:{session}} = await supabase.auth.getSession();
+
+  if(session && !recoveryMode){
+    await routeUser();
+  }
 }
 init();
 </script>
