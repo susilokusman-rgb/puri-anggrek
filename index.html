@@ -485,14 +485,16 @@
       </div>
     </div>
 
-    <div class="stat-card">
-      <div class="stat-icon mint">👤</div>
-      <div>
-        <span class="stat-label">Informasi Akun</span>
-        <h3>Status Warga</h3>
-        <p id="accountInfo">Memuat status akun...</p>
-      </div>
-    </div>
+    
+<div class="stat-card">
+  <div class="stat-icon mint">👤</div>
+  <div>
+    <span class="stat-label">Informasi Akun</span>
+    <h3>Anggota / Warga</h3>
+    <p id="accountInfo">Memuat informasi warga...</p>
+  </div>
+</div>
+
 
   </div>
 
@@ -753,14 +755,27 @@ async function routeUser(){
   if(!profile||profile.approval_status!=="approved"){
     $("pendingPanel").classList.remove("hidden");$("appPanel").classList.add("hidden");return;
   }
-  $("pendingPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");
-  $("welcome").textContent="Halo, "+(profile.full_name||"Warga Puri Anggrek");
-  $("roleLabel").textContent="Peran: "+profile.role;
-  $("accountInfo").textContent="Status akun: disetujui. Blok/rumah: "+(profile.house_code||"Belum diisi");
-  document.querySelectorAll(".staff").forEach(el=>el.classList.toggle("hidden",!staff()));
-  if(staff())$("noticeEditor").classList.remove("hidden");
-  await Promise.all([loadAnnouncements(),loadComplaints()]);
-}
+
+  $("pendingPanel").classList.add("hidden");
+  $("appPanel").classList.remove("hidden");
+
+  $("welcome").textContent =
+    "Halo, " + (profile.full_name || "Warga Puri Anggrek");
+
+  $("roleLabel").textContent = "Peran: " + profile.role;
+
+  $("accountInfo").textContent =
+    "Warga disetujui · Alamat Rumah: " +
+    (profile.house_code || "Belum diisi");
+
+  document.querySelectorAll(".staff").forEach(el =>
+    el.classList.toggle("hidden", !staff())
+  );
+
+  if (staff()) $("noticeEditor").classList.remove("hidden");
+
+  await Promise.all([loadAnnouncements(), loadComplaints()]);
+
 window.openPage = async page => {
   document.querySelectorAll(".page").forEach(el=>el.classList.add("hidden"));
   $("page-"+page).classList.remove("hidden");
