@@ -420,8 +420,9 @@
       <button class="tab" data-page="announcements" onclick="openPage('announcements')">Pengumuman</button>
       <button class="tab" data-page="feedback" onclick="openPage('feedback')">Masukan</button>
       <button class="tab" data-page="family" onclick="openPage('family')">Profil Keluarga</button>
-      <button class="tab staff hidden" data-page="approvals" onclick="openPage('approvals')">Persetujuan warga</button>
-    </nav>
+      <button class="tab staff hidden" data-page="households" onclick="openPage('households')">🏠 Daftar KK</button>
+<button class="tab staff hidden" data-page="approvals" onclick="openPage('approvals')">Persetujuan warga</button>
+</nav>
 
 <section id="page-home" class="page">
 
@@ -606,6 +607,14 @@
 
     <section id="page-approvals" class="page hidden">
       <div class="panel"><h2>Persetujuan akun warga</h2><p class="muted">Setujui atau tolak akun yang baru mendaftar.</p><div id="approvalList" class="muted">Memuat...</div></div>
+      <div id="page-households" class="page hidden">
+  <h2>🏠 Daftar Kepala Keluarga</h2>
+  <p>Data keluarga warga Perumahan Puri Anggrek</p>
+
+  <div id="householdsList">
+    <p>Memuat data keluarga...</p>
+  </div>
+      </div>
     </section>
   </section>
 </main>
@@ -746,11 +755,16 @@ async function routeUser(){
 window.openPage = async page => {
   document.querySelectorAll(".page").forEach(el=>el.classList.add("hidden"));
   $("page-"+page).classList.remove("hidden");
-  document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+
+  document.querySelectorAll("[data-page]").forEach(el=>
+    el.classList.toggle("active",el.dataset.page===page)
+  );
+
   if(page==="announcements")await loadAnnouncements();
   if(page==="complaints")await loadComplaints();
   if(page==="feedback"&&staff())await loadFeedback();
   if(page==="approvals"&&staff())await loadApprovals();
+  if(page==="households"&&staff())await loadHouseholds();
 };
 async function loadAnnouncements(){
   const {data,error}=await supabase.from("announcements").select("id,title,body,published_at,created_at").eq("is_published",true).order("published_at",{ascending:false}).limit(20);
@@ -866,6 +880,107 @@ async function loadApprovals(){
   if(error){$("approvalList").textContent="Gagal memuat daftar: "+error.message;return;}
   $("approvalList").innerHTML=(data||[]).map(p=>`<div class="item row"><div><b>${esc(p.full_name||"Warga baru")}</b><div class="small">${esc(p.house_code||"Rumah belum diisi")} · ${dateText(p.created_at)}</div></div><div><button class="btn" onclick="approveUser('${p.id}','approved')">Setujui</button> <button class="btn red" onclick="approveUser('${p.id}','rejected')">Tolak</button></div></div>`).join("")||"Tidak ada akun yang menunggu persetujuan.";
 }
+  
+function escapeHouseholdHTML(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+async function loadHouseholds() {
+  const container = $("householdsList");
+
+  container.innerHTML = "<p>Memuat data keluarga...</p>";
+
+  const { data, error } = await supabase
+    .from("households")
+    .select(`
+      id,
+      house_code,
+      head_name,
+      occupancy_status,
+      marital_status,
+      wife_name,
+      child1_name,
+      child2_name,
+      child3_name,
+      child4_name
+    `)
+    .order("house_code");
+
+  if (error) {
+    console.error("Daftar KK error:", error);
+    container.innerHTML =
+      "<p>Gagal memuat data KK. Periksa izin akses admin.</p>";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.innerHTML = "<p>Belum ada data keluarga.</p>";
+    return;
+  }
+
+  container.innerHTML = data.map((kk, index) => {
+    const members = [
+      kk.head_name,
+      kk.wife_name,
+      kk.child1_name,
+      kk.child2_name,
+      kk.child3_name,
+      kk.child4_name
+    ].filter(name => name && name.trim() !== "");
+
+    return `
+      <details class="household-item">
+        <summary>
+          <strong>${escapeHouseholdHTML(kk.head_name)}</strong>
+          <br>
+          Rumah: ${escapeHouseholdHTML(kk.house_code)}
+          <br>
+          ${members.length} anggota keluarga
+        </summary>
+
+        <div class="household-detail">
+          <p>
+            <strong>Status hunian:</strong>
+            ${escapeHouseholdHTML(kk.occupancy_status)}
+          </p>
+
+          <p>
+            <strong>Status perkawinan:</strong>
+            ${escapeHouseholdHTML(kk.marital_status)}
+          </p>
+
+          <p>
+            <strong>Kepala keluarga:</strong>
+            ${escapeHouseholdHTML(kk.head_name)}
+          </p>
+
+          <p>
+            <strong>Istri:</strong>
+            ${escapeHouseholdHTML(kk.wife_name || "-")}
+          </p>
+
+          <p><strong>Anak:</strong></p>
+          <ul>
+            ${[
+              kk.child1_name,
+              kk.child2_name,
+              kk.child3_name,
+              kk.child4_name
+            ].filter(name => name && name.trim() !== "")
+              .map(name => `<li>${escapeHouseholdHTML(name)}</li>`)
+              .join("") || "<li>Belum ada data anak</li>"}
+          </ul>
+        </div>
+      </details>
+    `;
+  }).join("");
+}
+
 window.approveUser=async(id,status)=>{
   const {error}=await supabase.from("profiles").update({approval_status:status}).eq("id",id);
   if(error)return appMessage("Perubahan gagal: "+error.message);
