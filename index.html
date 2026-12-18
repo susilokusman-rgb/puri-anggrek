@@ -656,14 +656,37 @@ window.signIn = async () => {
     message("Terjadi kesalahan: " + err.message, "error");
   }
 };
+
 window.signUp = async () => {
-  const full_name=$("regName").value.trim(), email=$("regEmail").value.trim(), password=$("regPassword").value, house_code=$("regHouse").value.trim();
-  if(!full_name||!email||password.length<6)return message("Lengkapi nama, email, dan kata sandi minimal 6 karakter.");
-  const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name,house_code}}});
-  if(error)return message(error.message,"error");
-  if(data.session){await routeUser();}
-  else message("Pendaftaran berhasil. Periksa email untuk konfirmasi, lalu tunggu persetujuan pengurus.","good");
+  const full_name = $("regName").value.trim();
+  const email = $("regEmail").value.trim();
+  const password = $("regPassword").value;
+  const house_code = $("regHouse").value.trim();
+
+  if (!full_name || !email || password.length < 6) {
+    return message("Lengkapi nama, email, dan kata sandi minimal 6 karakter.");
+  }
+
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name, house_code }
+    }
+  });
+
+  if (error) return message(error.message, "error");
+
+  if (data.session && data.user) {
+    await routeUser(data.user);
+  } else {
+    message(
+      "Pendaftaran berhasil. Silakan login. Akun tetap menunggu persetujuan pengurus sebelum dapat menggunakan portal.",
+      "good"
+    );
+  }
 };
+
   window.forgotPassword = async () => {
   const email = $("loginEmail").value.trim();
 
