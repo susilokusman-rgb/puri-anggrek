@@ -995,6 +995,23 @@ window.toggleFamilyFields = () => {
 
   toggleFamilyFields();
 };
+  
+async function loadPopulationStats() {
+  const { data, error } = await supabase.rpc("get_population_stats");
+
+  if (error) {
+    console.error("Gagal memuat statistik populasi:", error.message);
+    return;
+  }
+
+  const stats = Array.isArray(data) ? data[0] : data;
+
+  if (!stats) return;
+
+  $("totalKK").textContent = Number(stats.total_kk).toLocaleString("id-ID");
+  $("totalPopulation").textContent = Number(stats.total_population).toLocaleString("id-ID");
+}
+  
 async function init(){
   if(SUPABASE_URL==="MASUKKAN_PROJECT_URL"||SUPABASE_ANON_KEY==="MASUKKAN_PUBLISHABLE_KEY"){
     message("Konfigurasi Supabase belum diisi. Masukkan Project URL dan Publishable key pada bagian konfigurasi di dalam file.","error");
@@ -1015,10 +1032,10 @@ async function init(){
   } else if(session && !recoveryMode){
 
     setTimeout(async () => {
-      await routeUser();
-      await loadFamilyProfile();
-    }, 0);
-
+  await routeUser();
+  await loadFamilyProfile();
+  await loadPopulationStats();
+}, 0);
   } else if(!session && !recoveryMode){
     showLoggedOut();
   }
@@ -1029,6 +1046,7 @@ async function init(){
 if(session && !recoveryMode){
   await routeUser();
   await loadFamilyProfile();
+  await loadPopulationStats();
 }
 }
 init();
