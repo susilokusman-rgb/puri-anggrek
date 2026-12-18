@@ -606,6 +606,24 @@
   </div>
 </section>
 
+<section id="page-resident-status" class="page hidden">
+  <div class="panel">
+    <h2>👥 Status Warga</h2>
+
+    <h3>Warga Disetujui</h3>
+    <div id="approvedResidents" class="muted">
+      Memuat data...
+    </div>
+
+    <hr>
+
+    <h3>Belum Disetujui</h3>
+    <div id="pendingResidents" class="muted">
+      Memuat data...
+    </div>
+  </div>
+</section>
+    
 
     
 <section id="page-approvals" class="page hidden">
@@ -789,6 +807,7 @@ window.openPage = async page => {
   if(page==="feedback"&&staff())await loadFeedback();
   if(page==="approvals"&&staff())await loadApprovals();
   if(page==="households"&&staff())await loadHouseholds();
+  if(page==="resident-status"&&staff())await loadResidentStatus();
 };
 async function loadAnnouncements(){
   const {data,error}=await supabase.from("announcements").select("id,title,body,published_at,created_at").eq("is_published",true).order("published_at",{ascending:false}).limit(20);
@@ -904,6 +923,48 @@ async function loadApprovals(){
   if(error){$("approvalList").textContent="Gagal memuat daftar: "+error.message;return;}
   $("approvalList").innerHTML=(data||[]).map(p=>`<div class="item row"><div><b>${esc(p.full_name||"Warga baru")}</b><div class="small">${esc(p.house_code||"Rumah belum diisi")} · ${dateText(p.created_at)}</div></div><div><button class="btn" onclick="approveUser('${p.id}','approved')">Setujui</button> <button class="btn red" onclick="approveUser('${p.id}','rejected')">Tolak</button></div></div>`).join("")||"Tidak ada akun yang menunggu persetujuan.";
 }
+  
+async function loadResidentStatus() {
+  const approvedBox = $("approvedResidents");
+  const pendingBox = $("pendingResidents");
+
+  approvedBox.textContent = "Memuat data...";
+  pendingBox.textContent = "Memuat data...";
+
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("full_name, house_code, approval_status")
+    .in("approval_status", ["approved", "pending"])
+    .order("full_name");
+
+  if (error) {
+    console.error("Status warga error:", error);
+    approvedBox.textContent = "Gagal memuat data warga.";
+    pendingBox.textContent = "Gagal memuat data warga.";
+    return;
+  }
+
+  const approved = (data || []).filter(
+    p => p.approval_status === "approved"
+  );
+
+  const pending = (data || []).filter(
+    p => p.approval_status === "pending"
+  );
+
+  const renderResidents = residents => residents.map(p => `
+    <div class="item">
+      <b>${esc(p.full_name || "Nama belum diisi")}</b>
+      <div class="small">
+        Blok / Rumah: ${esc(p.house_code || "Belum diisi")}
+      </div>
+    </div>
+  `).join("") || "<p>Belum ada warga.</p>";
+
+  approvedBox.innerHTML = renderResidents(approved);
+  pendingBox.innerHTML = renderResidents(pending);
+}
+
   
 function escapeHouseholdHTML(value) {
   return String(value || "")
