@@ -419,6 +419,7 @@
       <button class="tab" data-page="complaints" onclick="openPage('complaints')">Pengaduan</button>
       <button class="tab" data-page="announcements" onclick="openPage('announcements')">Pengumuman</button>
       <button class="tab" data-page="feedback" onclick="openPage('feedback')">Masukan</button>
+      <button class="tab" data-page="family" onclick="openPage('family')">Profil Keluarga</button>
       <button class="tab staff hidden" data-page="approvals" onclick="openPage('approvals')">Persetujuan warga</button>
     </nav>
 
@@ -531,6 +532,62 @@
       </div>
       <div class="panel staff hidden" id="feedbackAdmin"><h3>Masukan warga (khusus pengurus)</h3><div id="feedbackList" class="muted">Memuat...</div></div>
     </section>
+    
+<section id="page-family" class="page hidden">
+  <div class="panel">
+    <h2>Profil Keluarga</h2>
+    <p class="muted">Lengkapi data keluarga dalam satu akun kepala keluarga.</p>
+
+    <div class="field">
+      <label>Nama Kepala Keluarga</label>
+      <input id="familyHead" placeholder="Nama lengkap kepala keluarga">
+    </div>
+
+    <div class="field">
+      <label>Status Perkawinan</label>
+      <select id="maritalStatus" onchange="toggleFamilyFields()">
+        <option value="lajang">Lajang</option>
+        <option value="menikah">Menikah</option>
+      </select>
+    </div>
+
+    <div id="marriedFields" class="hidden">
+      <div class="field">
+        <label>Nama Istri</label>
+        <input id="wifeName" placeholder="Nama lengkap istri">
+      </div>
+
+      <h3>Data Anak</h3>
+
+      <div class="field">
+        <label>Nama Anak 1</label>
+        <input id="child1" placeholder="Nama anak pertama">
+      </div>
+
+      <div class="field">
+        <label>Nama Anak 2</label>
+        <input id="child2" placeholder="Nama anak kedua">
+      </div>
+
+      <div class="field">
+        <label>Nama Anak 3</label>
+        <input id="child3" placeholder="Nama anak ketiga">
+      </div>
+
+      <div class="field">
+        <label>Nama Anak 4</label>
+        <input id="child4" placeholder="Nama anak keempat">
+      </div>
+    </div>
+
+    <button class="btn" onclick="saveFamilyProfile()">
+      Simpan Profil Keluarga
+    </button>
+
+    <div id="familyMessage" class="msg hidden"></div>
+  </div>
+</section>
+
 
     <section id="page-approvals" class="page hidden">
       <div class="panel"><h2>Persetujuan akun warga</h2><p class="muted">Setujui atau tolak akun yang baru mendaftar.</p><div id="approvalList" class="muted">Memuat...</div></div>
@@ -787,6 +844,12 @@ function dateText(v){if(!v)return "";const d=new Date(v);return isNaN(d)?"":d.to
   $("resetPasswordPanel").classList.add("hidden");
   $("authPanel").classList.remove("hidden");
 };
+  
+window.toggleFamilyFields = () => {
+  const status = $("maritalStatus").value;
+  $("marriedFields").classList.toggle("hidden", status !== "menikah");
+};
+  
 async function init(){
   if(SUPABASE_URL==="MASUKKAN_PROJECT_URL"||SUPABASE_ANON_KEY==="MASUKKAN_PUBLISHABLE_KEY"){
     message("Konfigurasi Supabase belum diisi. Masukkan Project URL dan Publishable key pada bagian konfigurasi di dalam file.","error");
