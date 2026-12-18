@@ -625,11 +625,36 @@ window.showAuth = mode => {
   $("authMessage").classList.add("hidden");
 };
 window.signIn = async () => {
-  const email=$("loginEmail").value.trim(), password=$("loginPassword").value;
-  if(!email||!password)return message("Masukkan email dan kata sandi.");
-  const {error}=await supabase.auth.signInWithPassword({email,password});
-  if(error)return message(error.message,"error");
-  await routeUser();
+  try {
+    const email = $("loginEmail").value.trim();
+    const password = $("loginPassword").value;
+
+    if (!email || !password) {
+      return message("Masukkan email dan kata sandi.", "error");
+    }
+
+    message("Sedang memproses login...");
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      return message("Login gagal: " + error.message, "error");
+    }
+
+    if (!data.user) {
+      return message("Login belum berhasil. Silakan coba lagi.", "error");
+    }
+
+    message("Login berhasil, sedang membuka dashboard...");
+
+    await routeUser();
+
+  } catch (err) {
+    message("Terjadi kesalahan: " + err.message, "error");
+  }
 };
 window.signUp = async () => {
   const full_name=$("regName").value.trim(), email=$("regEmail").value.trim(), password=$("regPassword").value, house_code=$("regHouse").value.trim();
