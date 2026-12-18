@@ -201,6 +201,155 @@
   }
 }
 
+/* DASHBOARD RINGKASAN MODERN */
+
+.dashboard-welcome{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:28px;
+  margin-bottom:18px;
+  border-radius:18px;
+  color:white;
+  background:linear-gradient(135deg,#123b35,#246b59);
+  box-shadow:0 8px 24px #123b3515;
+}
+
+.dashboard-welcome h2{
+  color:white!important;
+  font-size:25px!important;
+  margin:10px 0;
+}
+
+.dashboard-welcome p{
+  color:#d4e6dd;
+  margin:0;
+  font-size:14px;
+}
+
+.dashboard-label{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  color:#8db9a4;
+}
+
+.welcome-icon{
+  font-size:55px;
+  background:#ffffff18;
+  padding:15px;
+  border-radius:18px;
+}
+
+.dashboard-stats{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:18px;
+}
+
+.stat-card{
+  display:flex;
+  align-items:flex-start;
+  gap:15px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px;
+  box-shadow:0 5px 18px #123b3508;
+}
+
+.stat-card h3{
+  font-size:17px;
+  margin:7px 0;
+}
+
+.stat-card p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin:0 0 12px;
+}
+
+.stat-label{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.stat-icon{
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:13px;
+  font-size:23px;
+}
+
+.stat-icon.green{background:#e5f2eb}
+.stat-icon.gold{background:#fff4df}
+.stat-icon.blue{background:#e9f1ff}
+.stat-icon.mint{background:#e4f5f2}
+
+.quick-link{
+  background:transparent;
+  border:0;
+  padding:0;
+  color:#1d5a4e;
+  font-size:12px;
+  font-weight:750;
+}
+
+.section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.section-heading h3{
+  margin:7px 0 0;
+}
+
+@media(max-width:650px){
+
+  .dashboard-welcome{
+    padding:21px;
+    border-radius:15px;
+  }
+
+  .dashboard-welcome h2{
+    font-size:20px!important;
+  }
+
+  .dashboard-welcome p{
+    font-size:12px;
+    line-height:1.6;
+  }
+
+  .welcome-icon{
+    font-size:36px;
+    padding:10px;
+  }
+
+  .dashboard-stats{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .stat-card{
+    padding:17px;
+    border-radius:14px;
+  }
+
+  .section-heading{
+    align-items:flex-start;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -273,13 +422,81 @@
       <button class="tab staff hidden" data-page="approvals" onclick="openPage('approvals')">Persetujuan warga</button>
     </nav>
 
-    <section id="page-home" class="page">
-      <div class="grid">
-        <div class="panel"><h3>Selamat datang</h3><p class="muted">Gunakan portal ini untuk menyampaikan pengaduan dan membaca informasi resmi pengurus.</p></div>
-        <div class="panel"><h3>Status akun</h3><p class="muted" id="accountInfo">Akun aktif.</p></div>
+<section id="page-home" class="page">
+
+  <div class="dashboard-welcome">
+    <div>
+      <span class="dashboard-label">DASHBOARD WARGA</span>
+      <h2>Selamat Datang di Puri Anggrek</h2>
+      <p>Portal layanan dan informasi lingkungan dalam satu tempat.</p>
+    </div>
+    <div class="welcome-icon">🏡</div>
+  </div>
+
+  <div class="dashboard-stats">
+
+    <div class="stat-card">
+      <div class="stat-icon green">📋</div>
+      <div>
+        <span class="stat-label">Layanan Warga</span>
+        <h3>Pengaduan</h3>
+        <p>Laporkan masalah lingkungan</p>
+        <button class="quick-link" onclick="openPage('complaints')">
+          Buat pengaduan →
+        </button>
       </div>
-      <div class="panel"><h3>Pengumuman terbaru</h3><div id="homeNotices" class="muted">Memuat...</div></div>
-    </section>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon gold">📢</div>
+      <div>
+        <span class="stat-label">Informasi Lingkungan</span>
+        <h3>Pengumuman</h3>
+        <p>Baca informasi resmi pengurus</p>
+        <button class="quick-link" onclick="openPage('announcements')">
+          Lihat informasi →
+        </button>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon blue">💬</div>
+      <div>
+        <span class="stat-label">Partisipasi Warga</span>
+        <h3>Masukan & Saran</h3>
+        <p>Sampaikan ide untuk lingkungan</p>
+        <button class="quick-link" onclick="openPage('feedback')">
+          Kirim masukan →
+        </button>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon mint">👤</div>
+      <div>
+        <span class="stat-label">Informasi Akun</span>
+        <h3>Status Warga</h3>
+        <p id="accountInfo">Memuat status akun...</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="panel dashboard-notices">
+    <div class="section-heading">
+      <div>
+        <span class="dashboard-label">UPDATE LINGKUNGAN</span>
+        <h3>Pengumuman Terbaru</h3>
+      </div>
+      <button class="quick-link" onclick="openPage('announcements')">
+        Semua pengumuman →
+      </button>
+    </div>
+    <div id="homeNotices" class="muted">Memuat...</div>
+  </div>
+
+</section>
+
 
     <section id="page-complaints" class="page hidden">
       <div class="panel">
