@@ -969,26 +969,32 @@ async function init(){
   let recoveryMode = false;
 
   supabase.auth.onAuthStateChange((event, session) => {
-    if(event === "PASSWORD_RECOVERY"){
-      recoveryMode = true;
-      $("authPanel").classList.add("hidden");
-      $("pendingPanel").classList.add("hidden");
-      $("appPanel").classList.add("hidden");
-      $("resetPasswordPanel").classList.remove("hidden");
-      $("logout").classList.add("hidden");
-    } else if(session && !recoveryMode){
-  await routeUser();
-  await loadFamilyProfile();
-} else if(!session && !recoveryMode){
-      showLoggedOut();
-    }
-  });
+  if(event === "PASSWORD_RECOVERY"){
+    recoveryMode = true;
+    $("authPanel").classList.add("hidden");
+    $("pendingPanel").classList.add("hidden");
+    $("appPanel").classList.add("hidden");
+    $("resetPasswordPanel").classList.remove("hidden");
+    $("logout").classList.add("hidden");
+
+  } else if(session && !recoveryMode){
+
+    setTimeout(async () => {
+      await routeUser();
+      await loadFamilyProfile();
+    }, 0);
+
+  } else if(!session && !recoveryMode){
+    showLoggedOut();
+  }
+});
 
   const {data:{session}} = await supabase.auth.getSession();
 
-  if(session && !recoveryMode){
-    await routeUser();
-  }
+if(session && !recoveryMode){
+  await routeUser();
+  await loadFamilyProfile();
+}
 }
 init();
 </script>
