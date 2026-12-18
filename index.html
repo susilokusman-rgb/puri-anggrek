@@ -996,22 +996,31 @@ window.toggleFamilyFields = () => {
   toggleFamilyFields();
 };
   
+
 async function loadPopulationStats() {
   const { data, error } = await supabase.rpc("get_population_stats");
 
   if (error) {
-    console.error("Gagal memuat statistik populasi:", error.message);
+    console.error("Statistik error:", error);
     return;
   }
 
+  console.log("Hasil statistik Supabase:", data);
+
   const stats = Array.isArray(data) ? data[0] : data;
 
-  if (!stats) return;
+  if (!stats) {
+    console.error("Data statistik kosong");
+    return;
+  }
 
-  $("totalKK").textContent = Number(stats.total_kk).toLocaleString("id-ID");
-  $("totalPopulation").textContent = Number(stats.total_population).toLocaleString("id-ID");
+  document.getElementById("totalKK").textContent =
+    stats.total_kk ?? 0;
+
+  document.getElementById("totalPopulation").textContent =
+    stats.total_population ?? 0;
 }
-  
+
 async function init(){
   if(SUPABASE_URL==="MASUKKAN_PROJECT_URL"||SUPABASE_ANON_KEY==="MASUKKAN_PUBLISHABLE_KEY"){
     message("Konfigurasi Supabase belum diisi. Masukkan Project URL dan Publishable key pada bagian konfigurasi di dalam file.","error");
