@@ -775,7 +775,7 @@ async function routeUser(){
   if (staff()) $("noticeEditor").classList.remove("hidden");
 
   await Promise.all([loadAnnouncements(), loadComplaints()]);
-
+}
 window.openPage = async page => {
   document.querySelectorAll(".page").forEach(el=>el.classList.add("hidden"));
   $("page-"+page).classList.remove("hidden");
