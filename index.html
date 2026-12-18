@@ -539,8 +539,11 @@
     <p class="muted">Lengkapi data keluarga dalam satu akun kepala keluarga.</p>
 
     <div class="field">
-      <label>Nama Kepala Keluarga</label>
-      <input id="familyHead" placeholder="Nama lengkap kepala keluarga">
+      <label>Kode Rumah / Blok</label>
+<input id="familyHouseCode" placeholder="Contoh: A-03">
+
+<label>Nama Kepala Keluarga</label>
+<input id="familyHead" placeholder="Nama lengkap kepala keluarga">
     </div>
 
     <div class="field">
@@ -849,7 +852,89 @@ window.toggleFamilyFields = () => {
   const status = $("maritalStatus").value;
   $("marriedFields").classList.toggle("hidden", status !== "menikah");
 };
-  
+  window.saveFamilyProfile = async () => {
+  if (!currentUser || !currentProfile) {
+    return message("Silakan login terlebih dahulu.", "error");
+  }
+
+  const houseCode = $("familyHouseCode").value.trim();
+  const headName = $("familyHead").value.trim();
+  const maritalStatus = $("maritalStatus").value;
+
+  if (!houseCode || !headName) {
+    return message("Kode rumah dan nama kepala keluarga wajib diisi.", "error");
+  }
+
+  const familyData = {
+    owner_id: currentUser.id,
+    house_code: houseCode,
+    head_name: headName,
+    occupancy_status: "tetap",
+    marital_status: maritalStatus,
+    wife_name: maritalStatus === "menikah" ? $("wifeName").value.trim() : null,
+    child1_name: maritalStatus === "menikah" ? $("child1").value.trim() : null,
+    child2_name: maritalStatus === "menikah" ? $("child2").value.trim() : null,
+    child3_name: maritalStatus === "menikah" ? $("child3").value.trim() : null,
+    child4_name: maritalStatus === "menikah" ? $("child4").value.trim() : null
+  };
+
+  const { data: existing, error: checkError } = await supabase
+    .from("households")
+    .select("id")
+    .eq("owner_id", currentUser.id)
+    .maybeSingle();
+
+  if (checkError) {
+    return message("Gagal memeriksa profil keluarga: " + checkError.message, "error");
+  }
+
+  let result;
+
+  if (existing) {
+    result = await supabase
+      .from("households")
+      .update(familyData)
+      .eq("owner_id", currentUser.id);
+  } else {
+    result = await supabase
+      .from("households")
+      .insert(familyData);
+  }
+
+  if (result.error) {
+    return message("Gagal menyimpan profil keluarga: " + result.error.message, "error");
+  }
+
+  $("familyMessage").textContent = "Profil keluarga berhasil disimpan.";
+  $("familyMessage").classList.remove("hidden");
+};
+  window.loadFamilyProfile = async () => {
+  if (!currentUser) return;
+
+  const { data, error } = await supabase
+    .from("households")
+    .select("*")
+    .eq("owner_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Gagal memuat profil keluarga:", error.message);
+    return;
+  }
+
+  if (!data) return;
+
+  $("familyHouseCode").value = data.house_code || "";
+  $("familyHead").value = data.head_name || "";
+  $("maritalStatus").value = data.marital_status || "lajang";
+  $("wifeName").value = data.wife_name || "";
+  $("child1").value = data.child1_name || "";
+  $("child2").value = data.child2_name || "";
+  $("child3").value = data.child3_name || "";
+  $("child4").value = data.child4_name || "";
+
+  toggleFamilyFields();
+};
 async function init(){
   if(SUPABASE_URL==="MASUKKAN_PROJECT_URL"||SUPABASE_ANON_KEY==="MASUKKAN_PUBLISHABLE_KEY"){
     message("Konfigurasi Supabase belum diisi. Masukkan Project URL dan Publishable key pada bagian konfigurasi di dalam file.","error");
@@ -867,8 +952,9 @@ async function init(){
       $("resetPasswordPanel").classList.remove("hidden");
       $("logout").classList.add("hidden");
     } else if(session && !recoveryMode){
-      setTimeout(() => routeUser(), 0);
-    } else if(!session && !recoveryMode){
+  await routeUser();
+  await loadFamilyProfile();
+} else if(!session && !recoveryMode){
       showLoggedOut();
     }
   });
